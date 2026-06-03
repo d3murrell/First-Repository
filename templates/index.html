@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manhattan Zoning Feasibility — As-of-Right Screening</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Manhattan Zoning Feasibility</h1>
+      <p class="tagline">Fast as-of-right residential screening for Manhattan development sites — powered by public NYC open data.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="search-card">
+      <form id="search-form" autocomplete="off">
+        <label for="q">Enter a Manhattan address or BBL</label>
+        <div class="search-row">
+          <input id="q" name="q" type="text" placeholder="e.g. 215 East 117 Street  —  or  —  1016680020" />
+          <button type="submit" id="go">Screen site</button>
+        </div>
+      </form>
+      <div class="examples">
+        <span>Try:</span>
+        <span id="example-buttons"></span>
+      </div>
+      <p id="mode-note" class="mode-note"></p>
+    </section>
+
+    <section id="status" class="status hidden"></section>
+
+    <section id="results" class="results hidden">
+      <div id="rag-banner" class="rag-banner"></div>
+
+      <div class="grid">
+        <article class="card" id="card-zoning">
+          <h2>Zoning</h2>
+          <div class="kv" id="zoning-body"></div>
+        </article>
+
+        <article class="card" id="card-feasibility">
+          <h2>Buildable potential</h2>
+          <div class="kv" id="feasibility-body"></div>
+          <details class="assumptions">
+            <summary>Assumptions</summary>
+            <div id="assumptions-body" class="assumptions-body"></div>
+          </details>
+        </article>
+      </div>
+
+      <div class="grid">
+        <article class="card" id="card-flags">
+          <h2>Key constraints &amp; red flags</h2>
+          <ul id="flags-body" class="bullets"></ul>
+        </article>
+        <article class="card" id="card-next">
+          <h2>Next considerations</h2>
+          <ul id="next-body" class="bullets"></ul>
+        </article>
+      </div>
+
+      <article class="card map-card">
+        <h2>Location &amp; zoning district</h2>
+        <div id="map"></div>
+      </article>
+
+      <p id="disclaimer" class="disclaimer"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      Informational MVP — Manhattan, as-of-right only. Data: NYC DCP PLUTO &amp; GeoSearch (NYC Open Data).
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
